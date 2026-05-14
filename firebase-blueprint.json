@@ -1,0 +1,107 @@
+{
+  "entities": {
+    "User": {
+      "title": "User",
+      "description": "User account for the platform",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string" },
+        "email": { "type": "string" },
+        "role": { "type": "string", "enum": ["ADMIN", "TEACHER", "STUDENT", "PARENT"] },
+        "displayName": { "type": "string" }
+      },
+      "required": ["uid", "email", "role"]
+    },
+    "Student": {
+      "title": "Student",
+      "description": "Student record",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "firstName": { "type": "string" },
+        "lastName": { "type": "string" },
+        "birthDate": { "type": "string", "format": "date" },
+        "gender": { "type": "string", "enum": ["M", "F"] },
+        "birthCertUrl": { "type": "string" },
+        "class": { "type": "string", "enum": ["PETITE SECTION", "MOYENNE SECTION", "GRANDE SECTION", "JARDIN", "CI", "CP", "CE1", "CE2", "CM1", "CM2"] },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["firstName", "lastName", "birthDate", "gender", "class"]
+    },
+    "Teacher": {
+      "title": "Teacher",
+      "description": "Teacher record",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "firstName": { "type": "string" },
+        "lastName": { "type": "string" },
+        "subjectId": { "type": "string" }
+      },
+      "required": ["firstName", "lastName", "subjectId"]
+    },
+    "Subject": {
+      "title": "Subject",
+      "description": "School subject",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "name": { "type": "string" },
+        "coefficient": { "type": "number" }
+      },
+      "required": ["name", "coefficient"]
+    },
+    "Grade": {
+      "title": "Grade",
+      "description": "Student grade for a subject",
+      "type": "object",
+      "properties": {
+        "studentId": { "type": "string" },
+        "subjectId": { "type": "string" },
+        "type": { "type": "string", "enum": ["DEVOIR", "COMPOSITION", "EXAMEN"] },
+        "value": { "type": "number" },
+        "term": { "type": "string" },
+        "date": { "type": "string", "format": "date" }
+      },
+      "required": ["studentId", "subjectId", "type", "value"]
+    },
+    "Attendance": {
+      "title": "Attendance",
+      "description": "Student attendance record",
+      "type": "object",
+      "properties": {
+        "studentId": { "type": "string" },
+        "date": { "type": "string", "format": "date" },
+        "status": { "type": "string", "enum": ["PRESENT", "ABSENT", "LATE"] },
+        "reason": { "type": "string" }
+      },
+      "required": ["studentId", "date", "status"]
+    }
+  },
+  "firestore": {
+    "users": {
+      "schema": "User",
+      "description": "Collection of user accounts"
+    },
+    "students": {
+      "schema": "Student",
+      "description": "Collection of student records"
+    },
+    "teachers": {
+      "schema": "Teacher",
+      "description": "Collection of teacher records"
+    },
+    "subjects": {
+      "schema": "Subject",
+      "description": "Collection of school subjects"
+    },
+    "grades": {
+      "schema": "Grade",
+      "description": "Collection of grades"
+    },
+    "attendance": {
+      "schema": "Attendance",
+      "description": "Collection of attendance records"
+    }
+  }
+}

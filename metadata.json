@@ -1,0 +1,8 @@
+{
+  "name": "NDOUMBELANE School",
+  "description": "Comprehensive school management platform for NDOUMBELANE school, covering students, teachers, results, and attendance.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
